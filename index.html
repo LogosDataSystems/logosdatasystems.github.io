@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyntrixData — Data Engineering & Analytics Solutions</title>
+  <meta name="description" content="SyntrixData builds production-grade data engineering and analytics solutions: ingestion, ETL/ELT, lakehouse platforms, real-time streaming, data quality, BI and AI on Azure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 40 L32 16 L46 40' stroke='%2322d3ee' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%233b82f6'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="SyntrixData home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0b1220"/>
+          <path d="M18 40 L32 16 L46 40" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="46" r="4" fill="#3b82f6"/>
+        </svg>
+        <span class="brand-name">Syntrix<strong>Data</strong></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#platform">Platform</a>
+        <a href="#framework">Framework</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn-small">Get in touch</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Data Engineering &amp; Analytics</p>
+          <h1>Data pipelines you can <span class="gradient">bet the business on.</span></h1>
+          <p class="lede">SyntrixData designs, builds, and operates production-grade data platforms — from raw ingestion to lakehouse, streaming, and AI-ready analytics — natively on Microsoft Azure.</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Start a project</a>
+            <a href="#framework" class="btn btn-ghost">Explore our framework</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Azure</strong>-native delivery</span>
+            <span class="dot"></span>
+            <span><strong>PySpark</strong> at the core</span>
+            <span class="dot"></span>
+            <span><strong>Open-source</strong> framework</span>
+          </div>
+        </div>
+        <div class="hero-terminal" aria-hidden="true">
+          <div class="terminal-bar"><span></span><span></span><span></span></div>
+<pre><code><span class="c">$</span> syntrix ingest --source kafka --format json
+<span class="ok">✓</span> parsed 1,248,392 dynamic events
+<span class="ok">✓</span> flattened 214 nested fields
+<span class="ok">✓</span> loaded lake.events <span class="dim">(dt=2026-10-18)</span>
+<span class="c">$</span> syntrix quality --table lake.orders
+<span class="ok">✓</span> 0 duplicates · 0.02% nulls · schema stable</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong data-count="27">0</strong><span>Production PySpark modules</span></div>
+        <div class="stat"><strong data-count="25">0</strong><span>Service categories covered</span></div>
+        <div class="stat"><strong data-count="100">0</strong><span>Source file types supported</span></div>
+        <div class="stat"><strong data-count="21">0</strong><span>Built-in data operations</span></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="eyebrow">What we do</p>
+        <h2>End-to-end data engineering, <span class="gradient">one partner.</span></h2>
+        <p class="section-lede">From first byte to business dashboard — we cover the full modern data stack.</p>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon">◈</div>
+            <h3>Integration &amp; Ingestion</h3>
+            <p>Kafka, APIs, databases, SaaS apps, files and streams — batch and real-time ingestion with CDC, schema inference, and exactly-once semantics.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">⬡</div>
+            <h3>ETL / ELT Pipelines</h3>
+            <p>Versioned, tested, observable pipelines with retries, backfills, and CI/CD — built on PySpark and orchestrated for production.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">⬢</div>
+            <h3>Lakehouse &amp; Warehouse</h3>
+            <p>Medallion architecture on Delta Lake: bronze → silver → gold, star-schema marts, partitioning, and cost-optimized storage.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">≋</div>
+            <h3>Real-time Streaming</h3>
+            <p>Event-driven architectures on Event Hubs and Kafka — windowing, watermarks, late-event handling, and live dashboards.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">✦</div>
+            <h3>Quality &amp; Observability</h3>
+            <p>Data contracts, anomaly detection, freshness SLAs, lineage, and incident response — so bad data never reaches decisions.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">◐</div>
+            <h3>BI, Analytics &amp; AI</h3>
+            <p>Semantic models for Power BI, KPI pipelines, feature stores, and RAG-ready document pipelines for generative AI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section class="section section-alt" id="platform">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">How we build</p>
+          <h2>Azure-native, <span class="gradient">by design.</span></h2>
+          <p class="section-lede">We standardize on the Microsoft data cloud so your platform inherits enterprise security, governance, and scale from day one.</p>
+          <ul class="checklist">
+            <li><strong>Azure Databricks</strong> — collaborative PySpark development at any scale</li>
+            <li><strong>ADLS Gen2 + Delta Lake</strong> — one governed copy of the data</li>
+            <li><strong>Event Hubs &amp; Kafka</strong> — real-time ingestion backbone</li>
+            <li><strong>Unity Catalog &amp; Purview</strong> — lineage, classification, access control</li>
+            <li><strong>Power BI</strong> — analytics your business already knows</li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <h3>Reference architecture</h3>
+<pre><code>Sources ──▶ Ingest ──▶ <span class="hl">Bronze</span> ──▶ <span class="hl">Silver</span> ──▶ <span class="hl">Gold</span> ──▶ Serve
+Kafka     Auto      raw      cleansed   modeled   Power BI
+APIs      Loader    Delta    Delta      marts     APIs
+DBs       CDC       +quar.   +DQ gates  +KPIs     AI agents</code></pre>
+          <p class="panel-note">Every layer monitored · every run audited · every dataset lineage-tracked.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAMEWORK / OPEN SOURCE -->
+    <section class="section" id="framework">
+      <div class="container split">
+        <div class="panel reveal">
+          <div class="panel-head"><span class="pill">Open source</span><span class="dim">MIT licensed</span></div>
+<pre><code><span class="c">#</span> 27 production PySpark modules
+<span class="c">#</span> ingestion · ETL · lakehouse · streaming
+<span class="c">#</span> quality · lineage · governance · MLOps
+<span class="c">$</span> git clone \
+  github.com/SyntrixData/data-engineering-product</code></pre>
+          <a class="btn btn-primary" href="https://github.com/SyntrixData/data-engineering-product" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div>
+          <p class="eyebrow">Our framework</p>
+          <h2>We productize <span class="gradient">what we practice.</span></h2>
+          <p class="section-lede">Our delivery is powered by an open-source PySpark framework — 27 modules covering 25 data-engineering service categories, from dynamic JSON parsing to universal file ingestion across 100+ source formats.</p>
+          <ul class="checklist">
+            <li><strong>Kafka → Hive</strong> streaming ETL with dynamic schema handling</li>
+            <li><strong>Universal file ingestion</strong> — CSV to Parquet to PDFs to shapefiles</li>
+            <li><strong>DataOps built in</strong> — testing, lineage, audit, and CI/CD patterns</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <p class="eyebrow">How we work</p>
+        <h2>From discovery to <span class="gradient">day-two operations.</span></h2>
+        <div class="steps">
+          <div class="step reveal"><span class="step-n">01</span><h3>Discover</h3><p>We map your sources, consumers, and SLAs — then design the target architecture.</p></div>
+          <div class="step reveal"><span class="step-n">02</span><h3>Build</h3><p>Iterative delivery of pipelines and models, demoed against real data weekly.</p></div>
+          <div class="step reveal"><span class="step-n">03</span><h3>Harden</h3><p>Quality gates, observability, security review, and cost tuning before go-live.</p></div>
+          <div class="step reveal"><span class="step-n">04</span><h3>Operate</h3><p>Monitoring, incident response, and continuous improvement — or a clean handover to your team.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2>Let's talk <span class="gradient">data.</span></h2>
+          <p class="section-lede">Tell us where your data lives and where you need it to go. We reply within one business day.</p>
+          <div class="contact-rows">
+            <div class="contact-row"><span class="label">Email</span><a href="mailto:hello@syntrixdata.com">hello@syntrixdata.com</a></div>
+            <div class="contact-row"><span class="label">GitHub</span><a href="https://github.com/SyntrixData" target="_blank" rel="noopener">github.com/SyntrixData</a></div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label>Your name<input type="text" name="name" required placeholder="Jane Doe" /></label>
+          <label>Work email<input type="email" name="email" required placeholder="jane@company.com" /></label>
+          <label>What are you trying to build?<textarea name="message" rows="4" required placeholder="e.g. We need real-time sales dashboards on Azure from our ERP and web events…"></textarea></label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0b1220"/>
+          <path d="M18 40 L32 16 L46 40" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="46" r="4" fill="#3b82f6"/>
+        </svg>
+        <span class="brand-name">Syntrix<strong>Data</strong></span>
+      </a>
+      <p class="dim">© 2026 SyntrixData · Data Engineering &amp; Analytics Solutions</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
