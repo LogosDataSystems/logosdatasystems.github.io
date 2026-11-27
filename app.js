@@ -1,4 +1,4 @@
-// SyntrixData site interactions
+// Logos Data Systems site interactions
 (function () {
   'use strict';
 
@@ -73,7 +73,7 @@
       var subject = encodeURIComponent('Project inquiry from ' + name);
       var body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
       window.location.href =
-        'mailto:hello@syntrixdata.com?subject=' + subject + '&body=' + body;
+        'mailto:hello@logosdatasystems.com?subject=' + subject + '&body=' + body;
       if (note) note.textContent = 'Opening your email client — we reply within one business day.';
       form.reset();
     });
