@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Logos Data Systems</title>
+  <meta name="description" content="The flagship platforms behind Logos Data Systems' services — Kafka ingestion, data migration, JSON-to-Silver, PII protection, and model monitoring — published as working code on GitHub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Products</p>
+      <h1>Flagship solutions, published as working code.</h1>
+      <p class="tool-sub">These are the platforms our services run on. Each one is a production module in our open GitHub library — architecture, tests, and all — deployed as an accelerator inside client engagements, not sold as shelf software. Read the code first; that's the point.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Product 1</p>
+      <h2>Kafka Ingestion Platform</h2>
+      <p class="section-lead">Events your business generates — orders, payments, sensor readings, application logs — arrive too late to act on, or don't arrive at all. Batch jobs copy them hours later, and every new source is another fragile script.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What it does</h3>
+          <ul class="svc-list">
+          <li>Five source types — files, APIs, databases, streams, and event feeds — into one governed streaming platform</li>
+          <li>Kafka topics land in Bronze and promote to Silver on Delta Lake, with checkpoints on every hop</li>
+          <li>Bad records are quarantined to a dead-letter queue with the reason attached — never silently dropped</li>
+          <li>Schema drift handled by policy: STRICT, RESCUE, or EVOLVE, chosen per stream</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Teams feeding a lakehouse from real-time sources who are tired of hand-rolled, unmonitored pipelines.</p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/kafkamodule" target="_blank" rel="noopener">Read the code on GitHub →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Product 2</p>
+      <h2>Data Migration Platform</h2>
+      <p class="section-lead">Migrations stall at the same place: nobody can prove the data on the new platform matches the old one, so nobody signs off, and the legacy system never gets retired.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What it does</h3>
+          <ul class="svc-list">
+          <li>Manifest-driven extraction — every dataset moves under a recorded manifest with checksums</li>
+          <li>Full, incremental, and change-data-capture patterns, chosen per dataset</li>
+          <li>Three reconciliation gates — control totals and record checks before anything is promoted</li>
+          <li>A sign-off report for every dataset, and watermark discipline so incremental loads never double-count</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Companies moving on-premises or legacy data estates to Azure who need the move to finish — with evidence.</p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataMigration" target="_blank" rel="noopener">Read the code on GitHub →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Product 3</p>
+      <h2>JSON-to-Silver Lakehouse Engine</h2>
+      <p class="section-lead">JSON feeds arrive nested, inconsistent, and quietly changing shape. Schemas drift, duplicates creep in, and the Silver layer your analysts trust slowly stops deserving it.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What it does</h3>
+          <ul class="svc-list">
+          <li>SHA-256 manifest and a load state machine — every file accounted for, every load resumable</li>
+          <li>Metadata-driven flattening, with arrays exploded into governed child tables</li>
+          <li>Schema-drift policies (STRICT / RESCUE / EVOLVE) applied per feed, not by exception handling</li>
+          <li>Deterministic deduplication and merge into Silver — same input, same output, every time</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Teams ingesting JSON from APIs and file drops at a scale where hand-written parsers have stopped keeping up.</p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/jsonmodule" target="_blank" rel="noopener">Read the code on GitHub →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Product 4</p>
+      <h2>PII Discovery, Masking & Tokenization Suite</h2>
+      <p class="section-lead">Personal data hides across your lakehouse — in dedicated columns, free-text notes, and nested JSON — and gets copied into dev, analytics, and AI training sets along the way. You can't protect what you haven't found.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What it does</h3>
+          <ul class="svc-list">
+          <li>Discovery and classification across the estate, with a confidence score on every finding</li>
+          <li>Uncertain cases routed to a human steward review queue — automation where it's safe, judgment where it isn't</li>
+          <li>Masking, format-preserving tokenization, and encryption applied per policy, with an isolated token vault</li>
+          <li>Every protection run verified by re-scanning the output — a failed verification is reported as failed</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Regulated and data-sensitive businesses that need dev, analytics, and AI teams working on protected data — provably.</p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/piimodule" target="_blank" rel="noopener">Read the code on GitHub →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Product 5</p>
+      <h2>Model Monitoring & Fraud Analytics</h2>
+      <p class="section-lead">Models decay silently: populations shift, calibration drifts, and segments start failing months before anyone notices. Fraud patterns move even faster. By the time the losses show up, the cause is archaeology.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What it does</h3>
+          <ul class="svc-list">
+          <li>Score stability (PSI/CSI), calibration, data-quality, and segment monitoring as one suite</li>
+          <li>A consolidated model-risk report your reviewers can actually sign</li>
+          <li>Account-opening fraud rule sets built under a hard false-positive budget, with an enhancement loop and rollback</li>
+          <li>Fraud trend monitoring with control charts and PII-reuse analysis</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Lenders, insurers, and any team running production models that a risk function has to stand behind.</p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">Read the code on GitHub →</a></p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Data%26Analytics/Fraud">Fraud analytics code →</a></p>
+          <p><a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/blob/main/Model_Monitoring/power_bi_dashboard_spec.md">Power BI dashboard specification →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE TOOL STRIP ================= -->
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Try one live</p>
+      <h2>The Rule Set Builder runs in your browser.</h2>
+      <p class="svc-p">A working sample of the rule-set engine behind our fraud analytics: upload an Excel file and build a fraud rule set in minutes. No sign-up, and your file never leaves your device.</p>
+      <p><a class="button button-primary" href="/tools/rule-set-builder/">Open the Rule Set Builder</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Have one of these problems?</h2>
+      <p>The products above are how we solve them — deployed in your environment, by the people who wrote them. A discovery call is thirty minutes, and you'll leave with a written point of view.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
