@@ -205,6 +205,19 @@ a { color: var(--blue); }
 .def-item h3 { font-size: 15px; font-family: var(--font-mono); font-weight: 500; color: var(--teal); }
 .def-item p { color: var(--slate-text); font-size: 14.5px; }
 
+/* ---------- Service pages (Phase 2) ---------- */
+.svc-p { color: var(--slate-text); margin-bottom: 16px; max-width: var(--measure); }
+.svc-list { list-style: none; }
+.svc-list li {
+  color: var(--slate-text); font-size: 16px; padding: 6px 0 6px 22px; position: relative;
+}
+.svc-list li::before {
+  content: "—"; color: var(--teal); position: absolute; left: 0;
+}
+.svc-subhead { margin-top: 24px; }
+.svc-cta-row { margin-top: 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.svc-cta-row .evidence-link { margin-top: 0; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 820px) {
   h1 { font-size: 32px; }
