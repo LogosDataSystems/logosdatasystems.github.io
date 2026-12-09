@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Logos Data Systems</title>
+  <meta name="description" content="Data engineering, business intelligence, cloud data modernization, and AI services from Logos Data Systems — delivered as production code, backed by a public library of 16 modules on GitHub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/#products">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/#about">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h1>We build the data systems your business runs on.</h1>
+      <p class="tool-sub">Every service below is delivered as production code in your environment — tested, documented, and handed over to your team. And you don't have to take our word for how we build: the methods behind each service are published as working modules in our open GitHub library. The code is the proof.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Service 1</p>
+      <h2>Data Engineering</h2>
+      <p class="section-lead">Your business runs on data that lives in many places — databases, applications, files, partner feeds. We design and build the pipelines and the lakehouse they feed, so the flow of data stops depending on manual effort and hope.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What you get</h3>
+          <ul class="svc-list">
+          <li>Production pipelines for batch and streaming data</li>
+          <li>Streaming ingestion with Kafka — files, APIs, databases, streams</li>
+          <li>Lakehouse design on Delta Lake and Azure (Bronze, Silver, Gold)</li>
+          <li>Data quality checks and lineage on every load</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ideal client</h3>
+          <p>A company whose data team spends more time fixing broken pipelines than building new ones.</p>
+          <h3 class="svc-subhead">Key benefit</h3>
+          <p>Your data arrives complete, on time, and traceable — built as tested software, not a chain of scripts nobody dares to touch.</p>
+          <h3 class="svc-subhead">The proof</h3>
+          <p>Kafka Ingestion Platform · JSON-to-Silver Engine — <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">read the code</a>.</p>
+        </article>
+      </div>
+      <p class="svc-cta-row">
+        <a class="button button-primary" href="/services/data-engineering/">Book a pipeline review</a>
+        <a class="evidence-link" href="/services/data-engineering/">Explore Data Engineering →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Service 2</p>
+      <h2>Business Intelligence</h2>
+      <p class="section-lead">Business intelligence is how your company sees itself. We build the semantic models and governed metrics underneath — one definition of every important number — and the Power BI dashboards on top that people open because they trust them.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What you get</h3>
+          <ul class="svc-list">
+          <li>Semantic models that define each metric once, in one place</li>
+          <li>Governed metrics — the same “revenue” everywhere it appears</li>
+          <li>Power BI dashboards designed around the decisions they support</li>
+          <li>A reporting layer your team can extend without breaking the numbers</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ideal client</h3>
+          <p>A company where leadership waits days for numbers and analysts produce competing versions of the same figure.</p>
+          <h3 class="svc-subhead">Key benefit</h3>
+          <p>One version of every number, available when the decision is being made — and a data team freed from extract requests.</p>
+          <h3 class="svc-subhead">The proof</h3>
+          <p>Published Power BI dashboard specifications, down to the measure definitions — <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">read the code</a>.</p>
+        </article>
+      </div>
+      <p class="svc-cta-row">
+        <a class="button button-primary" href="/services/business-intelligence/">Book a metrics review</a>
+        <a class="evidence-link" href="/services/business-intelligence/">Explore Business Intelligence →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Service 3</p>
+      <h2>Cloud Data Modernization</h2>
+      <p class="section-lead">Your older systems still run the business, but they are expensive, hard to scale, and blocking everything newer. We move that data estate to Azure in controlled waves, with the numbers proven equal at every step.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What you get</h3>
+          <ul class="svc-list">
+          <li>Migration of on-premises and legacy data to Azure (Blob staging, Delta Lake on ADLS Gen2)</li>
+          <li>Full, incremental, and change-data-capture patterns, chosen per dataset</li>
+          <li>Three reconciliation gates before anything is promoted</li>
+          <li>A sign-off report for every dataset; wave cutover with parallel run and rollback path</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ideal client</h3>
+          <p>A company with a cloud mandate and a migration that has stalled, failed once, or never quite started.</p>
+          <h3 class="svc-subhead">Key benefit</h3>
+          <p>The migration finishes. Legacy systems are retired on evidence — reconciled numbers and a signed report — not on hope.</p>
+          <h3 class="svc-subhead">The proof</h3>
+          <p>Data Migration Platform · published architecture plan — <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">read the code</a>.</p>
+        </article>
+      </div>
+      <p class="svc-cta-row">
+        <a class="button button-primary" href="/services/cloud-data-modernization/">Book a migration assessment</a>
+        <a class="evidence-link" href="/services/cloud-data-modernization/">Explore Cloud Data Modernization →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Service 4</p>
+      <h2>Artificial Intelligence</h2>
+      <p class="section-lead">Most AI projects don't fail because the model is weak — they fail because the data underneath is messy, untraceable, and full of personal information that makes risk teams say no. We build the foundation AI actually needs, plus the monitoring that keeps a model honest after it goes live.</p>
+      <div class="card-grid card-grid-2">
+        <article class="card">
+          <h3>What you get</h3>
+          <ul class="svc-list">
+          <li>AI-ready data foundations — quality-checked, lineage-tagged datasets</li>
+          <li>PII discovery, masking, and tokenization before data reaches a model</li>
+          <li>Model monitoring in production: drift, calibration, data quality, segments</li>
+          <li>Evidence packs your risk and compliance reviewers can actually sign</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ideal client</h3>
+          <p>A company whose AI pilots keep stalling in review — or whose models are live with no monitoring and no clear answer to “what data trained this?”</p>
+          <h3 class="svc-subhead">Key benefit</h3>
+          <p>AI that clears review and stays cleared: every dataset traceable, every sensitive field protected, every model monitored.</p>
+          <h3 class="svc-subhead">The proof</h3>
+          <p>PII Protection Suite (33 functional checks) · Model Monitoring Suite — <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">read the code</a>.</p>
+        </article>
+      </div>
+      <p class="svc-cta-row">
+        <a class="button button-primary" href="/services/artificial-intelligence/">Book an AI readiness review</a>
+        <a class="evidence-link" href="/services/artificial-intelligence/">Explore Artificial Intelligence →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Not sure which service you need?</h2>
+      <p>That's normal — most estates need two of these, in the right order. A discovery call sorts it out: thirty minutes, and you'll leave with a written point of view on what we'd do first and why. All four services are backed by the open library: 16 production modules, published and inspectable on GitHub.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/#products">Products</a> · <a href="/#library">Library</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
