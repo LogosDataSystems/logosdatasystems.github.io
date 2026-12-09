@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Rule Set Builder</title>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --accent:#1f6fb2;
+        --accent-dark:#185a91;
+        --ink:#17222e;
+        --muted:#5b6b7c;
+        --line:#d7e0ea;
+        --bg:#f4f7fa;
+        --panel:#ffffff;
+        --soft:#eaf2f9;
+        --error:#b3261e;
+        --error-bg:#fdecea;
+        --warn:#8a5a00;
+        --warn-bg:#fff6dd;
+        --ok:#146c43;
+        --ok-bg:#e6f4ec;
+        --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:15px; line-height:1.5;
+      }
+      .wrap{ max-width:1180px; margin:0 auto; padding:20px 16px 48px; }
+      h1{ font-size:24px; margin:0 0 4px; letter-spacing:-.01em; }
+      .lede{ color:var(--muted); margin:0 0 20px; max-width:72ch; }
+      .panel{
+        background:var(--panel); border:1px solid var(--line); border-radius:10px;
+        padding:20px; margin-bottom:20px;
+      }
+      .panel h2{ font-size:16px; margin:0 0 14px; }
+      .field{ margin-bottom:18px; }
+      .field:last-child{ margin-bottom:0; }
+      label.flabel{ display:block; font-weight:600; margin-bottom:6px; }
+      .req{ color:var(--accent); font-weight:700; }
+      .opt{ color:var(--muted); font-weight:400; font-size:13px; }
+      .hint{ color:var(--muted); font-size:13px; margin-top:6px; }
+      .privacy{ color:var(--muted); font-size:12.5px; margin-top:6px; }
+      .ferror{ display:none; color:var(--error); background:var(--error-bg); border:1px solid #f0c6c2;
+        border-radius:6px; padding:8px 10px; font-size:13.5px; margin-top:8px; }
+      .ferror.show{ display:block; }
+      .fwarn{ display:none; color:var(--warn); background:var(--warn-bg); border:1px solid #ecd9a0;
+        border-radius:6px; padding:8px 10px; font-size:13.5px; margin-top:8px; }
+      .fwarn.show{ display:block; }
+      input[type="file"]{ width:100%; padding:10px; border:1.5px dashed var(--line); border-radius:8px; background:#fbfdff; cursor:pointer; }
+      input[type="file"]:hover{ border-color:var(--accent); }
+      select, input[type="number"]{
+        width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px;
+        background:#fff; color:var(--ink); font-size:15px;
+      }
+      select:disabled{ background:#eef2f6; color:var(--muted); }
+      select:focus, input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .grid2b{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      @media (max-width:640px){ .grid2,.grid2b{ grid-template-columns:1fr; } }
+      .default-note{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+      .btn{
+        appearance:none; border:0; border-radius:8px; cursor:pointer;
+        font-size:15px; font-weight:600; padding:12px 22px; min-height:48px;
+      }
+      .btn-primary{ background:var(--accent); color:#fff; width:100%; }
+      .btn-primary:hover:not(:disabled){ background:var(--accent-dark); }
+      .btn-primary:disabled{ background:#a9c4da; cursor:not-allowed; }
+      .btn-secondary{ background:var(--soft); color:var(--accent-dark); border:1px solid var(--line); }
+      .btn-secondary:hover{ border-color:var(--accent); }
+      .sample-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+      .sample-row span{ font-size:13px; color:var(--muted); }
+      .filesummary{ display:none; margin-top:14px; background:var(--soft); border-radius:8px; padding:12px 14px; }
+      .filesummary.show{ display:block; }
+      .filesummary .fname{ font-weight:600; word-break:break-all; }
+      .filesummary .fstats{ font-family:var(--mono); font-size:13.5px; margin-top:2px; }
+      .tablewrap{ overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin-top:12px; }
+      table{ border-collapse:collapse; width:100%; font-size:13.5px; }
+      th, td{ padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+      thead th{ background:var(--soft); font-weight:600; white-space:nowrap; }
+      tbody tr:last-child td{ border-bottom:0; }
+      td.num, th.num{ text-align:right; font-family:var(--mono); white-space:nowrap; }
+      td.rule{ font-family:var(--mono); font-size:12.8px; min-width:230px; }
+      .preview table{ font-size:12.5px; }
+      .preview td, .preview th{ white-space:nowrap; max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+      .progress{ display:none; margin-top:16px; }
+      .progress.show{ display:block; }
+      .progress .bar{ height:8px; background:var(--soft); border-radius:99px; overflow:hidden; }
+      .progress .fill{ height:100%; width:0%; background:var(--accent); border-radius:99px; transition:width .25s ease; }
+      .progress .ptext{ font-size:13.5px; color:var(--muted); margin-top:6px; font-family:var(--mono); }
+      #results{ display:none; }
+      #results.show{ display:block; }
+      .statgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+      .stat{ background:var(--soft); border-radius:8px; padding:10px 12px; }
+      .stat .k{ font-size:12px; color:var(--muted); text-transform:none; }
+      .stat .v{ font-family:var(--mono); font-size:19px; font-weight:600; margin-top:2px; }
+      .note-ok{ background:var(--ok-bg); color:var(--ok); border:1px solid #bfe3cf; border-radius:6px; padding:9px 12px; font-size:14px; margin-bottom:12px; }
+      .note-miss{ background:var(--warn-bg); color:var(--warn); border:1px solid #ecd9a0; border-radius:6px; padding:9px 12px; font-size:14px; margin-bottom:12px; }
+      .results-actions{ margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+      .defs{ font-size:13.5px; color:var(--muted); }
+      .defs dt{ font-weight:600; color:var(--ink); margin-top:10px; }
+      .defs dd{ margin:2px 0 0; }
+      .defs code{ font-family:var(--mono); font-size:12.5px; background:var(--soft); padding:1px 5px; border-radius:4px; }
+      footer{ color:var(--muted); font-size:12.5px; text-align:center; margin-top:8px; }
+      @media (prefers-reduced-motion: reduce){ .progress .fill{ transition:none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Rule Set Builder</h1>
+      <p class="lede">Upload a labelled dataset, pick the target column, and set your capture and false-positive targets. The tool mines single-field and two-field rules from your data and greedily assembles the set that captures the most positives inside your false-positive budget — and every rule in the set must clear the per-rule minimum capture rate you set, so there are no weak filler rules.</p>
+
+      <section class="panel" aria-label="Inputs">
+        <h2>Inputs</h2>
+
+        <div class="field">
+          <label class="flabel" for="fileInput">1 · Excel file <span class="req">(required)</span></label>
+          <input type="file" id="fileInput" accept=".xlsx,.xls" />
+          <p class="hint">.xlsx or .xls, up to 10 MB. First row must be the column headers; one column must be the labelled target.</p>
+          <p class="privacy">Privacy: your file is read and processed entirely in this browser tab. It is never uploaded or stored anywhere, and it is gone when you close the tab.</p>
+          <div class="ferror" id="fileError" role="alert"></div>
+          <div class="fwarn" id="fileWarn" role="status"></div>
+          <div class="filesummary" id="fileSummary">
+            <div class="fname" id="fsName"></div>
+            <div class="fstats" id="fsStats"></div>
+            <div class="tablewrap preview" id="previewWrap" style="display:none">
+              <table id="previewTable" aria-label="Preview of first 5 rows"></table>
+            </div>
+          </div>
+          <div class="sample-row">
+            <span>No file handy?</span>
+            <button type="button" class="btn btn-secondary" id="sampleLoadBtn">Load the sample dataset</button>
+            <button type="button" class="btn btn-secondary" id="sampleDlBtn">Download sample .xlsx</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="grid2">
+            <div>
+              <label class="flabel" for="targetSelect">2 · Target field <span class="req">(required)</span></label>
+              <select id="targetSelect" disabled>
+                <option value="">— upload a file first —</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel" for="positiveSelect">Positive class value</label>
+              <select id="positiveSelect" disabled>
+                <option value="">— upload a file first —</option>
+              </select>
+              <p class="default-note" id="positiveNote">The value of the target that counts as a positive (e.g. fraud = 1). Auto-picked once a target is chosen; change it if it's wrong.</p>
+            </div>
+          </div>
+          <div class="ferror" id="targetError" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <div class="grid2b">
+            <div>
+              <label class="flabel" for="captureInput">3 · Percentage of target capture <span class="opt">(optional)</span></label>
+              <input type="number" id="captureInput" min="1" max="100" step="any" placeholder="80" inputmode="decimal" />
+              <p class="default-note">Share of all positive records the rule set should capture, 1–100. Blank = 80%.</p>
+              <div class="ferror" id="captureError" role="alert"></div>
+            </div>
+            <div>
+              <label class="flabel" for="fpInput">4 · Percentage of false positives allowed <span class="opt">(optional)</span></label>
+              <input type="number" id="fpInput" min="0" max="50" step="any" placeholder="2" inputmode="decimal" />
+              <p class="default-note">Maximum share of negative records the rule set may incorrectly flag, 0–50. Blank = 2%.</p>
+              <div class="ferror" id="fpError" role="alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="minCaptureInput">5 · Each rule capture minimum rate <span class="opt">(optional)</span></label>
+          <input type="number" id="minCaptureInput" min="0" max="100" step="any" placeholder="4" inputmode="decimal" />
+          <p class="default-note">A rule is selected only if that rule alone captures at least this percentage of all positive records — single rules and AND combinations alike. Must be greater than 0 and at most 100. Blank = 4%.</p>
+          <div class="ferror" id="minCaptureError" role="alert"></div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="buildBtn" disabled>Create Rule Set</button>
+        <div class="progress" id="progress">
+          <div class="bar"><div class="fill" id="progressFill"></div></div>
+          <div class="ptext" id="progressText">Working…</div>
+        </div>
+        <div class="ferror" id="buildError" role="alert"></div>
+      </section>
+
+      <section class="panel" id="results" aria-label="Results">
+        <h2>Rule set</h2>
+        <div id="summaryStats" class="statgrid"></div>
+        <div id="summaryNote"></div>
+        <div class="tablewrap">
+          <table id="resultTable" aria-label="Rule set performance">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Rule</th>
+                <th class="num">Records Flagged</th>
+                <th class="num">Positives Captured</th>
+                <th class="num">False Positives</th>
+                <th class="num">Capture %</th>
+                <th class="num">Cumulative Capture %</th>
+                <th class="num">False Positive %</th>
+                <th class="num">Precision %</th>
+                <th class="num">Lift</th>
+                <th class="num">Weight %</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+          </table>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn btn-primary" id="downloadBtn" style="width:auto">Download rule set (.xlsx)</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="How to read the results">
+        <h2>How the numbers are defined</h2>
+        <dl class="defs">
+          <dt>Capture %</dt>
+          <dd>A rule's captured positives as a share of <em>all</em> positives in the data. The rule set's capture is computed on the union of its rules — a record flagged by any rule counts once (OR logic).</dd>
+          <dt>False Positive %</dt>
+          <dd>Flagged negatives as a share of <em>all</em> negatives in the data. The set is built greedily and never exceeds the false-positive budget you set.</dd>
+          <dt>Precision % and Lift</dt>
+          <dd>Precision is the share of a rule's flagged records that are truly positive. Lift is the rule's positive rate divided by the overall base rate — a lift of 4 means the rule's records are 4× as likely to be positive as a random record.</dd>
+          <dt>Weight %</dt>
+          <dd>Each rule's share of the positives the set captured that no earlier-selected rule had already captured — what the rule actually earned its place for. Weights sum to 100% across the set.</dd>
+          <dt>Each rule capture minimum rate (Field 5)</dt>
+          <dd>A candidate rule — single-field or an AND combination — is eligible for selection only if it alone captures at least this percentage of all positives (default 4%). The filter is applied after every candidate is scored and before greedy selection, so every Capture % value in the table is at least the minimum that was applied. If no candidate passes, the build stops with a message instead of returning weak filler rules.</dd>
+          <dt>How rules are mined</dt>
+          <dd>Numeric fields are cut at deciles, quartiles and the median (<code>&gt;=</code> and <code>&lt;</code>); categorical fields get one rule per value plus a grouped rule for values whose positive rate is at least twice the base rate. The top 20 single rules by lift are also combined pairwise with AND. Candidates below the Field 5 minimum capture rate are then discarded, and selection from the survivors is greedy by marginal value — additional positives captured per additional false positive — stopping when the capture target is reached or the next rule would break the false-positive budget.</dd>
+        </dl>
+      </section>
+
+      <footer>Runs entirely in your browser — no server, no storage. Closing the tab discards the data.</footer>
+    </div>
+
+<script>
+"use strict";
+/* ============ state ============ */
+var state = {
+  loaded: false,
+  fileName: "",
+  columns: [],        // final (de-duplicated) column names
+  rows: [],           // array of objects keyed by column name
+  rowCount: 0,
+  lastResult: null    // {summary, rules} for download
+};
+
+var $ = function(id){ return document.getElementById(id); };
+function showErr(el, msg){ el.textContent = msg; el.classList.add("show"); }
+function hideErr(el){ el.textContent = ""; el.classList.remove("show"); }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function fmtPct(x){ return (Math.round(x*100)/100).toFixed(2); }
+function fmtCut(v){
+  if (typeof v !== "number") return String(v);
+  if (Number.isInteger(v)) return String(v);
+  return String(Math.round(v*1000)/1000);
+}
+function isMissing(v){ return v === null || v === undefined || (typeof v === "string" && v.trim() === ""); }
+function keyOf(v){ return String(v); }
+
+/* ============ file handling ============ */
+$("fileInput").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  hideErr($("fileError")); hideErr($("fileWarn"));
+  var name = f.name || "";
+  var lower = name.toLowerCase();
+  if (!(lower.endsWith(".xlsx") || lower.endsWith(".xls"))){
+    showErr($("fileError"), "Wrong file type: \"" + name + "\" is not an Excel file. Please choose a .xlsx or .xls file.");
+    this.value = "";
+    return;
+  }
+  if (f.size > 10 * 1024 * 1024){
+    showErr($("fileError"), "File too large: \"" + name + "\" is " + (f.size/1048576).toFixed(1) + " MB. The maximum allowed size is 10 MB.");
+    this.value = "";
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var wb = XLSX.read(new Uint8Array(reader.result), { type: "array" });
+      var ws = wb.Sheets[wb.SheetNames[0]];
+      var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true });
+      loadTable(name, aoa);
+    } catch(e){
+      showErr($("fileError"), "Could not parse \"" + name + "\" as an Excel file. The file may be corrupt or in an unsupported format.");
+    }
+  };
+  reader.onerror = function(){ showErr($("fileError"), "Could not read the selected file."); };
+  reader.readAsArrayBuffer(f);
+});
+
+function loadTable(fileName, aoa){
+  hideErr($("fileError")); hideErr($("fileWarn")); hideErr($("targetError")); hideErr($("buildError"));
+  if (!aoa || aoa.length < 2){
+    showErr($("fileError"), "The file has no data rows. It needs a header row plus at least one record.");
+    return;
+  }
+  var header = aoa[0].map(function(h, i){ return isMissing(h) ? ("Column " + (i+1)) : String(h); });
+  // duplicate column names -> rename with suffix and warn
+  var seen = {}, dups = [];
+  var cols = header.map(function(h){
+    if (seen[h]){ dups.push(h); var n = ++seen[h]; return h + " (" + n + ")"; }
+    seen[h] = 1; return h;
+  });
+  var rows = [];
+  for (var r = 1; r < aoa.length; r++){
+    var rowArr = aoa[r];
+    if (!rowArr || rowArr.every(isMissing)) continue;
+    var obj = {};
+    for (var c = 0; c < cols.length; c++) obj[cols[c]] = (c < rowArr.length ? rowArr[c] : null);
+    rows.push(obj);
+  }
+  if (!rows.length){
+    showErr($("fileError"), "The file has a header row but no data rows.");
+    return;
+  }
+  state.loaded = true;
+  state.fileName = fileName;
+  state.columns = cols;
+  state.rows = rows;
+  state.rowCount = rows.length;
+  state.lastResult = null;
+  $("results").classList.remove("show");
+
+  $("fsName").textContent = fileName;
+  $("fsStats").textContent = fmt(rows.length) + " rows · " + cols.length + " columns";
+  $("fileSummary").classList.add("show");
+  renderPreview(cols, rows);
+  if (dups.length){
+    showErr($("fileWarn"), "Duplicate column names found (" + dups.join(", ") + "). They were renamed with a suffix — e.g. \"" + dups[0] + " (2)\" — so every column stays usable.");
+    $("fileWarn").classList.add("show");
+  }
+  if (rows.length < 100){
+    var w = $("fileWarn");
+    w.textContent = (w.textContent ? w.textContent + " " : "") + "Only " + rows.length + " rows: rules mined from so little data will be unreliable. The tool will still run.";
+    w.classList.add("show");
+  }
+  populateTargets(cols);
+  updateBuildBtn();
+}
+
+function renderPreview(cols, rows){
+  var t = $("previewTable");
+  var html = "<thead><tr>" + cols.map(function(c){ return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  var n = Math.min(5, rows.length);
+  for (var i = 0; i < n; i++){
+    html += "<tr>" + cols.map(function(c){
+      var v = rows[i][c];
+      return "<td>" + (isMissing(v) ? "" : esc(String(v))) + "</td>";
+    }).join("") + "</tr>";
+  }
+  html += "</tbody>";
+  t.innerHTML = html;
+  $("previewWrap").style.display = "block";
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ============ target / positive class ============ */
+function populateTargets(cols){
+  var sel = $("targetSelect");
+  sel.innerHTML = '<option value="">— select the target column —</option>' +
+    cols.map(function(c){ return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+  sel.disabled = false;
+  var ps = $("positiveSelect");
+  ps.innerHTML = '<option value="">— select a target first —</option>';
+  ps.disabled = true;
+}
+
+$("targetSelect").addEventListener("change", function(){
+  hideErr($("targetError"));
+  var col = this.value;
+  var ps = $("positiveSelect");
+  if (!col){ ps.innerHTML = '<option value="">— select a target first —</option>'; ps.disabled = true; updateBuildBtn(); return; }
+  var counts = {};
+  state.rows.forEach(function(r){
+    var v = r[col];
+    if (isMissing(v)) return;
+    var k = keyOf(v);
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  var values = Object.keys(counts);
+  ps.innerHTML = values.map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + " (" + fmt(counts[k]) + " rows)</option>"; }).join("");
+  ps.disabled = false;
+  // default: "1" if present, else most frequent non-zero / non-"N" value
+  var chosen = null, how = "";
+  if (counts.hasOwnProperty("1")){ chosen = "1"; how = "Auto-selected \"1\" — the standard positive label."; }
+  else {
+    var best = null, bestN = -1;
+    values.forEach(function(k){
+      var lk = k.trim().toLowerCase();
+      if (lk === "0" || lk === "n" || lk === "no" || lk === "false") return;
+      if (counts[k] > bestN){ bestN = counts[k]; best = k; }
+    });
+    if (best !== null){ chosen = best; how = "Auto-selected \"" + best + "\" — the most frequent value that isn't 0 / \"N\"."; }
+  }
+  if (chosen !== null){ ps.value = chosen; }
+  $("positiveNote").textContent = how ? (how + " Change it if a different value is the positive class.") :
+    "Pick which value of the target counts as a positive.";
+  if (values.length < 2){
+    showErr($("targetError"), "The target column \"" + col + "\" has only one class (" + (values[0] !== undefined ? "\"" + values[0] + "\"" : "no values") + "). Rule mining needs both positives and negatives — pick a different target column.");
+  }
+  updateBuildBtn();
+});
+$("positiveSelect").addEventListener("change", updateBuildBtn);
+
+function updateBuildBtn(){
+  var ok = state.loaded && $("targetSelect").value && $("positiveSelect").value;
+  // one-class target blocks the build
+  if (ok && $("targetError").classList.contains("show")) ok = false;
+  $("buildBtn").disabled = !ok;
+}
+
+/* ============ numeric input validation ============ */
+function validatePercents(){
+  var capRaw = $("captureInput").value.trim();
+  var fpRaw = $("fpInput").value.trim();
+  var minRaw = $("minCaptureInput").value.trim();
+  hideErr($("captureError")); hideErr($("fpError")); hideErr($("minCaptureError"));
+  var cap = 80, fp = 2, minCap = 4, ok = true;
+  if (capRaw !== ""){
+    cap = Number(capRaw);
+    if (isNaN(cap) || cap < 1 || cap > 100){ showErr($("captureError"), "Target capture must be a number between 1 and 100."); ok = false; }
+  }
+  if (fpRaw !== ""){
+    fp = Number(fpRaw);
+    if (isNaN(fp) || fp < 0 || fp > 50){ showErr($("fpError"), "False positives allowed must be a number between 0 and 50."); ok = false; }
+  }
+  if (minRaw !== ""){
+    minCap = Number(minRaw);
+    if (isNaN(minCap) || minCap <= 0 || minCap > 100){ showErr($("minCaptureError"), "Each rule capture minimum rate must be a number greater than 0 and at most 100."); ok = false; }
+  }
+  return ok ? { capture: cap, fp: fp, minCapture: minCap } : null;
+}
+$("captureInput").addEventListener("input", function(){ hideErr($("captureError")); });
+$("fpInput").addEventListener("input", function(){ hideErr($("fpError")); });
+$("minCaptureInput").addEventListener("input", function(){ hideErr($("minCaptureError")); });
+
+/* ============ rule engine ============ */
+function percentile(sorted, p){
+  if (!sorted.length) return NaN;
+  var idx = (sorted.length - 1) * p;
+  var lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+function buildRules(){
+  var targetCol = $("targetSelect").value;
+  var posKey = $("positiveSelect").value;
+  var targets = validatePercents();
+  if (!targets) return null;
+
+  // 1. Prepare: drop rows where target is missing
+  var used = [], dropped = 0;
+  state.rows.forEach(function(r){
+    if (isMissing(r[targetCol])) dropped++;
+    else used.push(r);
+  });
+  var n = used.length;
+  var y = new Uint8Array(n);
+  var totalPos = 0;
+  for (var i = 0; i < n; i++){
+    if (keyOf(used[i][targetCol]) === posKey){ y[i] = 1; totalPos++; }
+  }
+  var totalNeg = n - totalPos;
+  if (totalPos === 0 || totalNeg === 0){
+    return { error: "The target column has only one class among usable rows (" + totalPos + " positives, " + totalNeg + " negatives). Rule mining needs both classes." };
+  }
+  var baseRate = totalPos / n;
+
+  var features = state.columns.filter(function(c){ return c !== targetCol; });
+  // features that are all empty carry no signal
+  var usableFeatures = features.filter(function(f){
+    return used.some(function(r){ return !isMissing(r[f]); });
+  });
+  if (!usableFeatures.length){
+    return { error: "Every feature column is empty — there is nothing to mine rules from. Check that the file's non-target columns contain values." };
+  }
+
+  // 2. Candidate generation. A rule = {label, posIdx:Int32Array, negIdx:Int32Array}
+  function makeRule(label, test){
+    var posIdx = [], negIdx = [];
+    for (var i = 0; i < n; i++){
+      if (test(used[i])){
+        if (y[i]) posIdx.push(i); else negIdx.push(i);
+      }
+    }
+    if (!posIdx.length) return null; // discard: captures zero positives (also covers flags-zero)
+    var flagged = posIdx.length + negIdx.length;
+    var precision = posIdx.length / flagged;
+    return {
+      label: label,
+      posIdx: Int32Array.from(posIdx),
+      negIdx: Int32Array.from(negIdx),
+      flagged: flagged,
+      pos: posIdx.length,
+      fp: negIdx.length,
+      captureRate: posIdx.length / totalPos,
+      fpRate: negIdx.length / totalNeg,
+      precision: precision,
+      lift: baseRate > 0 ? precision / baseRate : 0
+    };
+  }
+
+  var singles = [];
+  usableFeatures.forEach(function(f){
+    // numeric?
+    var nums = [], nonNum = 0, total = 0;
+    used.forEach(function(r){
+      var v = r[f];
+      if (isMissing(v)) return;
+      total++;
+      var num = (typeof v === "number") ? v : Number(v);
+      if (typeof v === "number" || (typeof v === "string" && v.trim() !== "" && !isNaN(num))) nums.push(num);
+      else nonNum++;
+    });
+    var isNumeric = total > 0 && nums.length / total >= 0.8 && new Set(nums).size > 2 && nonNum <= nums.length;
+    if (isNumeric){
+      var sorted = nums.slice().sort(function(a,b){ return a-b; });
+      var cuts = {};
+      [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9, 0.25,0.75].forEach(function(p){
+        var c = percentile(sorted, p);
+        if (!isNaN(c)) cuts[fmtCut(c)] = c;
+      });
+      Object.keys(cuts).forEach(function(k){
+        var cut = cuts[k];
+        var ge = makeRule(f + " >= " + fmtCut(cut), function(r){ var v = Number(r[f]); return !isMissing(r[f]) && !isNaN(v) && v >= cut; });
+        if (ge) singles.push(ge);
+        var lt = makeRule(f + " < " + fmtCut(cut), function(r){ var v = Number(r[f]); return !isMissing(r[f]) && !isNaN(v) && v < cut; });
+        if (lt) singles.push(lt);
+      });
+    } else {
+      // categorical: one rule per value
+      var byVal = {};
+      used.forEach(function(r, i){
+        var v = r[f];
+        if (isMissing(v)) return;
+        var k = keyOf(v);
+        if (!byVal[k]) byVal[k] = { pos: 0, tot: 0 };
+        byVal[k].tot++;
+        if (y[i]) byVal[k].pos++;
+      });
+      var keys = Object.keys(byVal).sort(function(a,b){ return byVal[b].tot - byVal[a].tot; });
+      var capped = keys.slice(0, 100);
+      capped.forEach(function(k){
+        var rule = makeRule(f + " = " + k, function(r){ return !isMissing(r[f]) && keyOf(r[f]) === k; });
+        if (rule) singles.push(rule);
+      });
+      // grouped rule: categories with individual positive rate >= 2x base rate
+      var hot = keys.filter(function(k){ return byVal[k].tot > 0 && (byVal[k].pos / byVal[k].tot) >= 2 * baseRate; });
+      if (hot.length >= 2){
+        var hotSet = {};
+        hot.forEach(function(k){ hotSet[k] = true; });
+        var gr = makeRule(f + " IN (" + hot.join(", ") + ")", function(r){ return !isMissing(r[f]) && !!hotSet[keyOf(r[f])]; });
+        if (gr) singles.push(gr);
+      }
+    }
+  });
+
+  if (!singles.length){
+    return { error: "No candidate rule captured any positive record. The features may carry no signal for this target, or the positive class may be too rare." };
+  }
+
+  // two-condition AND combinations from the top 20 single rules by lift
+  var byLift = singles.slice().sort(function(a,b){ return (b.lift - a.lift) || (b.pos - a.pos); });
+  var top20 = byLift.slice(0, 20);
+  var candidates = singles.slice();
+  for (var a = 0; a < top20.length; a++){
+    for (var b = a + 1; b < top20.length; b++){
+      var r1 = top20[a], r2 = top20[b];
+      // AND via index intersection on the smaller positive list
+      var inR2 = new Uint8Array(n);
+      var j;
+      for (j = 0; j < r2.posIdx.length; j++) inR2[r2.posIdx[j]] = 1;
+      for (j = 0; j < r2.negIdx.length; j++) inR2[r2.negIdx[j]] = 1;
+      var posIdx = [], negIdx = [];
+      for (j = 0; j < r1.posIdx.length; j++) if (inR2[r1.posIdx[j]]) posIdx.push(r1.posIdx[j]);
+      for (j = 0; j < r1.negIdx.length; j++) if (inR2[r1.negIdx[j]]) negIdx.push(r1.negIdx[j]);
+      if (!posIdx.length) continue;
+      var flagged = posIdx.length + negIdx.length;
+      var precision = posIdx.length / flagged;
+      candidates.push({
+        label: r1.label + " AND " + r2.label,
+        posIdx: Int32Array.from(posIdx),
+        negIdx: Int32Array.from(negIdx),
+        flagged: flagged,
+        pos: posIdx.length,
+        fp: negIdx.length,
+        captureRate: posIdx.length / totalPos,
+        fpRate: negIdx.length / totalNeg,
+        precision: precision,
+        lift: baseRate > 0 ? precision / baseRate : 0
+      });
+    }
+  }
+
+  // 3b. Field 5 filter: a candidate may be selected ONLY if it alone captures at
+  // least the Each Rule Capture Minimum Rate. Applies to single rules and AND
+  // combinations alike — a combination qualifies only if the combination itself
+  // captures at least the minimum.
+  var minCaptureRate = targets.minCapture / 100;
+  var scoredCount = candidates.length;
+  candidates = candidates.filter(function(c){ return c.captureRate >= minCaptureRate - 1e-12; });
+  var eligibleCount = candidates.length;
+  if (!eligibleCount){
+    return { error: "No rule meets the minimum capture rate of " + fmtPct(targets.minCapture) + "% — every candidate rule, single-field and AND combinations alike, captures less than that on its own. Lower Field 5 (Each Rule Capture Minimum Rate) or check the data." };
+  }
+
+  // 4. Greedy selection by marginal value, OR-combined, under the FP budget
+  var captureTarget = targets.capture / 100;
+  var fpBudget = targets.fp / 100;
+  var maxFP = Math.floor(fpBudget * totalNeg + 1e-9);
+  var union = new Uint8Array(n);
+  var unionPos = 0, unionFP = 0;
+  var pool = candidates.slice();
+  var selected = [];
+  while (unionPos / totalPos < captureTarget - 1e-12){
+    var best = null, bestNewPos = 0, bestNewFP = 0, bestRatio = -1;
+    for (var ci = 0; ci < pool.length; ci++){
+      var cand = pool[ci];
+      var newPos = 0, newFP = 0, t;
+      for (t = 0; t < cand.posIdx.length; t++) if (!union[cand.posIdx[t]]) newPos++;
+      if (!newPos) continue;
+      for (t = 0; t < cand.negIdx.length; t++) if (!union[cand.negIdx[t]]) newFP++;
+      if (unionFP + newFP > maxFP) continue; // would exceed the FP budget
+      var ratio = newFP === 0 ? Infinity : newPos / newFP;
+      if (ratio > bestRatio || (ratio === bestRatio && newPos > bestNewPos)){
+        best = cand; bestNewPos = newPos; bestNewFP = newFP; bestRatio = ratio;
+      }
+    }
+    if (!best) break; // nothing left that fits the budget
+    var t2;
+    for (t2 = 0; t2 < best.posIdx.length; t2++) union[best.posIdx[t2]] = 1;
+    for (t2 = 0; t2 < best.negIdx.length; t2++) union[best.negIdx[t2]] = 1;
+    unionPos += bestNewPos;
+    unionFP += bestNewFP;
+    selected.push({ rule: best, marginalPos: bestNewPos, cumCapture: unionPos / totalPos });
+    pool.splice(pool.indexOf(best), 1);
+  }
+
+  var captureAchieved = unionPos / totalPos;
+  var fpAchieved = unionFP / totalNeg;
+  var overallPrecision = (unionPos + unionFP) > 0 ? unionPos / (unionPos + unionFP) : 0;
+  var reached = captureAchieved >= captureTarget - 1e-9;
+
+  // 5. Weight = marginal positives captured at selection, as % of set's captured positives
+  var rules = selected.map(function(s, i){
+    return {
+      order: i + 1,
+      label: s.rule.label,
+      flagged: s.rule.flagged,
+      pos: s.rule.pos,
+      fp: s.rule.fp,
+      capturePct: s.rule.captureRate * 100,
+      cumCapturePct: s.cumCapture * 100,
+      fpPct: s.rule.fpRate * 100,
+      precisionPct: s.rule.precision * 100,
+      lift: s.rule.lift,
+      weightPct: unionPos > 0 ? (s.marginalPos / unionPos) * 100 : 0
+    };
+  });
+
+  return {
+    summary: {
+      fileName: state.fileName,
+      targetCol: targetCol,
+      posKey: posKey,
+      records: n,
+      dropped: dropped,
+      totalPos: totalPos,
+      totalNeg: totalNeg,
+      baseRatePct: baseRate * 100,
+      rulesSelected: rules.length,
+      captureRequested: targets.capture,
+      fpAllowed: targets.fp,
+      minCaptureApplied: targets.minCapture,
+      candidatesEligible: eligibleCount,
+      captureAchievedPct: captureAchieved * 100,
+      fpAchievedPct: fpAchieved * 100,
+      precisionPct: overallPrecision * 100,
+      reached: reached,
+      candidatesScored: scoredCount
+    },
+    rules: rules
+  };
+}
+
+/* ============ run + render ============ */
+function setProgress(pct, text){
+  $("progressFill").style.width = pct + "%";
+  $("progressText").textContent = text;
+}
+function tick(){ return new Promise(function(res){ setTimeout(res, 30); }); }
+
+$("buildBtn").addEventListener("click", async function(){
+  hideErr($("buildError")); hideErr($("targetError"));
+  if (!validatePercents()){ window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  var btn = $("buildBtn");
+  btn.disabled = true;
+  var prog = $("progress");
+  prog.classList.add("show");
+  $("results").classList.remove("show");
+  try {
+    setProgress(15, "Preparing data…"); await tick();
+    setProgress(45, "Mining candidate rules…"); await tick();
+    var result = buildRules();
+    setProgress(80, "Greedy selection under the false-positive budget…"); await tick();
+    if (!result){ setProgress(0, ""); prog.classList.remove("show"); btn.disabled = false; return; }
+    if (result.error){ prog.classList.remove("show"); showErr($("buildError"), result.error); btn.disabled = false; updateBuildBtn(); return; }
+    setProgress(100, "Done."); await tick();
+    prog.classList.remove("show");
+    state.lastResult = result;
+    renderResults(result);
+  } catch(e){
+    prog.classList.remove("show");
+    showErr($("buildError"), "Something went wrong while building the rule set: " + (e && e.message ? e.message : e));
+  }
+  btn.disabled = false;
+  updateBuildBtn();
+});
+
+function statCard(k, v){
+  return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div></div>";
+}
+function renderResults(result){
+  var s = result.summary;
+  var html = "";
+  html += statCard("Records analysed", fmt(s.records) + (s.dropped ? " (" + fmt(s.dropped) + " dropped: target missing)" : ""));
+  html += statCard("Base positive rate", fmtPct(s.baseRatePct) + "%");
+  html += statCard("Positives / negatives", fmt(s.totalPos) + " / " + fmt(s.totalNeg));
+  html += statCard("Rules selected", String(s.rulesSelected));
+  html += statCard("Min. per-rule capture applied", fmtPct(s.minCaptureApplied) + "%");
+  html += statCard("Target capture achieved", fmtPct(s.captureAchievedPct) + "%");
+  html += statCard("False-positive rate", fmtPct(s.fpAchievedPct) + "%");
+  html += statCard("Overall precision", fmtPct(s.precisionPct) + "%");
+  $("summaryStats").innerHTML = html;
+
+  var eligNote = "Only rules capturing at least " + fmtPct(s.minCaptureApplied) + "% of all positives on their own were eligible — " + fmt(s.candidatesEligible) + " of " + fmt(s.candidatesScored) + " candidate rules passed the minimum.";
+  if (!result.rules.length){
+    $("summaryNote").innerHTML = '<div class="note-miss">No rule could be added without exceeding the false-positive budget of ' + fmtPct(s.fpAllowed) + '%. Try allowing more false positives. ' + esc(eligNote) + '</div>';
+  } else if (s.reached){
+    $("summaryNote").innerHTML = '<div class="note-ok">Target reached: the set captures ' + fmtPct(s.captureAchievedPct) + '% of all positives at a false-positive rate of ' + fmtPct(s.fpAchievedPct) + '% — inside the ' + fmtPct(s.fpAllowed) + '% budget. Every rule in the set individually captures at least ' + fmtPct(s.minCaptureApplied) + '% of all positives. (' + esc(eligNote) + ')</div>';
+  } else {
+    $("summaryNote").innerHTML = '<div class="note-miss">The requested capture of ' + fmtPct(s.captureRequested) + '% was <strong>not reachable</strong> within the false-positive budget of ' + fmtPct(s.fpAllowed) + '% and the per-rule minimum capture rate of ' + fmtPct(s.minCaptureApplied) + '%. This is the best set those constraints allow: ' + fmtPct(s.captureAchievedPct) + '% capture at ' + fmtPct(s.fpAchievedPct) + '% false positives. ' + esc(eligNote) + '</div>';
+  }
+
+  var body = result.rules.map(function(r){
+    return "<tr>" +
+      '<td class="num">' + r.order + "</td>" +
+      '<td class="rule">' + esc(r.label) + "</td>" +
+      '<td class="num">' + fmt(r.flagged) + "</td>" +
+      '<td class="num">' + fmt(r.pos) + "</td>" +
+      '<td class="num">' + fmt(r.fp) + "</td>" +
+      '<td class="num">' + fmtPct(r.capturePct) + "</td>" +
+      '<td class="num">' + fmtPct(r.cumCapturePct) + "</td>" +
+      '<td class="num">' + fmtPct(r.fpPct) + "</td>" +
+      '<td class="num">' + fmtPct(r.precisionPct) + "</td>" +
+      '<td class="num">' + (Math.round(r.lift * 100) / 100).toFixed(2) + "</td>" +
+      '<td class="num">' + fmtPct(r.weightPct) + "</td>" +
+      "</tr>";
+  }).join("");
+  $("resultBody").innerHTML = body;
+  $("results").classList.add("show");
+  $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ============ download ============ */
+$("downloadBtn").addEventListener("click", function(){
+  var result = state.lastResult;
+  if (!result) return;
+  var s = result.summary;
+  var aoa = [
+    ["Rule Set Builder — exported rule set"],
+    ["Source file", s.fileName],
+    ["Target field", s.targetCol],
+    ["Positive class value", s.posKey],
+    ["Records analysed", s.records],
+    ["Rows dropped (target missing)", s.dropped],
+    ["Total positives", s.totalPos],
+    ["Total negatives", s.totalNeg],
+    ["Base positive rate %", Math.round(s.baseRatePct * 100) / 100],
+    ["Rules selected", s.rulesSelected],
+    ["Target capture requested %", s.captureRequested],
+    ["Target capture achieved %", Math.round(s.captureAchievedPct * 100) / 100],
+    ["False positives allowed %", s.fpAllowed],
+    ["Each rule capture minimum applied %", s.minCaptureApplied],
+    ["Candidate rules scored", s.candidatesScored],
+    ["Candidates passing the minimum capture rate", s.candidatesEligible],
+    ["False-positive rate achieved %", Math.round(s.fpAchievedPct * 100) / 100],
+    ["Overall precision %", Math.round(s.precisionPct * 100) / 100],
+    ["Capture target reached", s.reached ? "Yes" : "No — not reachable within the false-positive budget; best set returned"],
+    [],
+    ["#", "Rule", "Records Flagged", "Positives Captured", "False Positives", "Capture %", "Cumulative Capture %", "False Positive %", "Precision %", "Lift", "Weight %"]
+  ];
+  result.rules.forEach(function(r){
+    aoa.push([r.order, r.label, r.flagged, r.pos, r.fp,
+      Math.round(r.capturePct * 100) / 100, Math.round(r.cumCapturePct * 100) / 100,
+      Math.round(r.fpPct * 100) / 100, Math.round(r.precisionPct * 100) / 100,
+      Math.round(r.lift * 100) / 100, Math.round(r.weightPct * 100) / 100]);
+  });
+  var ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws["!cols"] = [{wch:4},{wch:64},{wch:15},{wch:17},{wch:15},{wch:10},{wch:19},{wch:16},{wch:12},{wch:8},{wch:10}];
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Rule Set");
+  XLSX.writeFile(wb, "rule-set.xlsx");
+});
+
+/* ============ sample dataset ============ */
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeSampleAoa(){
+  var rnd = mulberry32(20261208);
+  var domains = ["gmail.com","gmail.com","gmail.com","yahoo.com","outlook.com","hotmail.com","mailinator.com","tempmail.net"];
+  var countries = ["US","US","US","US","GB","IN","CA","NG","RU"];
+  var aoa = [["device_age_days","txn_count_1h","txn_amount","email_domain","country","hour_of_day","is_fraud"]];
+  for (var i = 0; i < 800; i++){
+    var young = rnd() < 0.3;
+    var deviceAge = young ? Math.floor(rnd() * 60) : 60 + Math.floor(rnd() * 700);
+    var burst = rnd() < 0.25;
+    var txnCount = burst ? 3 + Math.floor(rnd() * 8) : Math.floor(rnd() * 3);
+    var amount = Math.round((5 + rnd() * rnd() * 1800) * 100) / 100;
+    var domain = domains[Math.floor(rnd() * domains.length)];
+    var country = countries[Math.floor(rnd() * countries.length)];
+    var hour = Math.floor(rnd() * 24);
+    var riskyDomain = (domain === "mailinator.com" || domain === "tempmail.net");
+    var riskyCountry = (country === "NG" || country === "RU");
+    var fraud = 0;
+    if (deviceAge < 57 && txnCount >= 3){ if (rnd() < 0.95) fraud = 1; }
+    else if (riskyDomain && riskyCountry && deviceAge < 57){ if (rnd() < 0.85) fraud = 1; }
+    else if (txnCount >= 5 && riskyCountry){ if (rnd() < 0.6) fraud = 1; }
+    else if (rnd() < 0.006) fraud = 1;
+    aoa.push([deviceAge, txnCount, amount, domain, country, hour, fraud]);
+  }
+  return aoa;
+}
+$("sampleLoadBtn").addEventListener("click", function(){
+  loadTable("sample_fraud_data.xlsx (built-in sample)", makeSampleAoa());
+  var sel = $("targetSelect");
+  if (sel.querySelector('option[value="is_fraud"]')){ sel.value = "is_fraud"; sel.dispatchEvent(new Event("change")); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+$("sampleDlBtn").addEventListener("click", function(){
+  var ws = XLSX.utils.aoa_to_sheet(makeSampleAoa());
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Sample");
+  XLSX.writeFile(wb, "sample_fraud_data.xlsx");
+});
+</script>
+</body>
+</html>
