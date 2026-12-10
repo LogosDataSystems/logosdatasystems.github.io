@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PII Discovery, Masking & Tokenization | Logos Data Systems</title>
+  <meta name="description" content="How the Logos PII suite automates the full control loop for lakehouses: discover personal data, classify it with a confidence score, protect it per policy, verify the protection worked, and produce the audit evidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Article — Architecture</p>
+      <h1>PII protection you can verify, not just describe</h1>
+      <p class="tool-sub">Production data gets copied into dev, test, analytics, and AI environments with personal data intact — because finding PII across hundreds of tables and protecting it consistently is manual work. This suite automates the full loop: discover, classify, protect, verify, prove.</p>
+      <div class="article-meta">
+        <span class="proof-chip">FROM THE PUBLISHED ARCHITECTURE PLAN</span>
+        <span class="proof-chip">CODE: PII DISCOVERY, MASKING & TOKENIZATION SUITE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Discover: you can't protect what you haven't found</h2>
+      <p class="svc-p">The scanner inventories every table and file dataset in scope — a table that exists but isn't registered is itself a finding. It scans at three depths (metadata, sampling, full), and looks where PII actually hides: dedicated columns, free-text fields, and nested inside JSON, where paths like payload.customer.ssn become scannable without restructuring the table. Re-scans are incremental, processing only what changed since the last Delta version.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Classify: a confidence score, and a human where it matters</h2>
+      <p class="svc-p">Detectors combine patterns, dictionaries, and checksums — a payment-card candidate must pass the Luhn check; an SSN must pass validity rules, not just look like one. Every finding carries a confidence score: at 0.90 and above it is auto-confirmed; between 0.60 and 0.90 it goes to a steward review queue; below that it is recorded as possible, visible but never auto-protected. The suite proposes; the steward disposes; steward decisions feed detector tuning.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Protect: the method fits the data</h2>
+      <p class="svc-p">Policy is versioned data, evaluated per dataset, environment, and role — and when two policies conflict, the stronger protection wins and the conflict is logged, never silently resolved the weaker way. Masking and redaction for dev and test copies. Format-preserving tokenization for identifiers that must stay joinable, with the token vault in its own isolated security boundary, reachable only through a gated detokenization service. Encryption with Key Vault–held keys where authorized processes must recover the original. Keyed HMAC hashing for cross-dataset linkage — with its dictionary-attack risk stated in the product's own documentation, and strong identifiers steered to tokenization by default.</p>
+      <p class="svc-p">Exceptions exist but expire: a decision to leave data unprotected needs a named justification, an approver who isn't the requester, and an expiry date — after which protection applies automatically.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Verify: a run is not successful until the verifier says so</h2>
+      <p class="svc-p">The verifier runs under its own identity, independent of the protection engine. It re-scans the protected output at full depth (pass means zero confirmed detections), reconciles before/after counts with every exception itemized, checks that deterministic protection kept joins intact, and runs the consuming workload's own quality rules — because masked data nobody can use gets re-copied unprotected by Friday. A failed check quarantines the output and records a compliance-visible failure, not a log line.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Prove: honest compliance evidence</h2>
+      <p class="svc-p">Every scan, classification, policy change, protection run, and detokenization lands in an append-only audit log. The suite states its compliance mapping precisely: it supports GDPR minimization and erasure for protected zones, genuinely reduces PCI scope for tokenized analytics copies, and provides HIPAA-aligned safeguards — and it does not claim to make processing lawful, replace counsel's de-identification determination, or certify anything by itself. Evidence, not adjectives.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Read the code</h2>
+      <p class="svc-p">This architecture is implemented as a public module in our open library — the same code we deploy in client engagements.</p>
+      <p><a class="button button-primary" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/piimodule" target="_blank" rel="noopener">PII Discovery, Masking & Tokenization Suite on GitHub</a></p>
+      <p><a class="evidence-link" href="/articles/">← All articles</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Have this problem in your estate?</h2>
+      <p>Tell us where your data hurts. We'll tell you — in writing — what we'd do about it.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
