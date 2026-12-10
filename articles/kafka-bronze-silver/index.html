@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kafka to Bronze to Silver Architecture | Logos Data Systems</title>
+  <meta name="description" content="How the Logos Kafka Ingestion Platform moves any source — files, APIs, SFTP, Kafka, databases with CDC — through Kafka into Bronze and Silver Delta layers, with quarantine, lineage, and replay built in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Article — Architecture</p>
+      <h1>Kafka → Bronze → Silver: one ingestion platform for every source</h1>
+      <p class="tool-sub">A metadata-driven platform that ingests from files, REST APIs, SFTP, Kafka-native topics, and databases with CDC — transports everything through Kafka, lands it raw and permanent in Bronze, and publishes only what passes into Silver.</p>
+      <div class="article-meta">
+        <span class="proof-chip">FROM THE PUBLISHED ARCHITECTURE PLAN</span>
+        <span class="proof-chip">CODE: KAFKA INGESTION PLATFORM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>The guiding principle</h2>
+      <p class="svc-p">“Bronze accepts everything. Silver accepts only what passes.” Kafka is transport, Bronze is the permanent raw record, Silver is the trusted product. Keeping those three jobs separate is what makes the platform recoverable: any Silver table can be rebuilt from Bronze alone, so a bug found a week later is a reprocess, not a disaster.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Five connectors, one contract</h2>
+      <p class="svc-p">Every connector — file, REST API, SFTP, Kafka bridge, and database/CDC — publishes payloads unchanged, wrapped in a standard envelope carrying the source, dataset, reference, and ingestion ID. New sources are onboarded by configuration in a metadata store, not by writing new code.</p>
+      <p class="svc-p">The database connector runs log-based CDC (Debezium) for transactional tables, so inserts, updates, and hard deletes stream in true change order with minimal load on the source. Query-based incremental loads are kept for reference data and sources where log access is refused.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Why Bronze sits between Kafka and Silver</h2>
+      <p class="svc-p">Processing directly from Kafka couples Silver's correctness to Kafka's retention: age out the topic and the evidence is gone. Bronze decouples them. Malformed payloads are valid Bronze rows — parse failure is discovered during processing, recorded against the row, and reprocessable after the fix. Kafka retention is therefore never on the critical path for recovery.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Silver accepts only what passes</h2>
+      <p class="svc-p">Bronze→Silver processing parses, validates, standardizes, and dedupes, under a per-dataset schema-drift policy: STRICT stops promotion on any drift, RESCUE diverts unknown fields to a rescued-data column, EVOLVE applies compatible changes automatically. Records that fail data-quality rules go to quarantine with the rule name and reason — replayable after the fix, never silently dropped. Keyed datasets publish by Delta MERGE, with older arrivals never overwriting newer state.</p>
+      <p class="svc-p">Delivery is effectively-once, honestly labelled: no loss (acknowledged producers, checkpointed sinks, landing reconciliation) and no duplicate effect (idempotent merges and dedupe). The plan states this plainly rather than claiming an end-to-end exactly-once that no such pipeline can truly offer.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Lineage on every row</h2>
+      <p class="svc-p">Every Silver row carries its source system, source reference, Bronze ingestion ID, Kafka topic and offset, processing run, and schema version. Any value can be traced to the exact source artifact that produced it — and every ingestion, publish, replay, and quarantine event is in an append-only run registry.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Read the code</h2>
+      <p class="svc-p">This architecture is implemented as a public module in our open library — the same code we deploy in client engagements.</p>
+      <p><a class="button button-primary" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/kafkamodule" target="_blank" rel="noopener">Kafka Ingestion Platform on GitHub</a></p>
+      <p><a class="evidence-link" href="/articles/">← All articles</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Have this problem in your estate?</h2>
+      <p>Tell us where your data hurts. We'll tell you — in writing — what we'd do about it.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
