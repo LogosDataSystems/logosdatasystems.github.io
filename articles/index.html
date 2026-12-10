@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles | Logos Data Systems</title>
+  <meta name="description" content="Architecture articles from Logos Data Systems: the Kafka Bronze-Silver ingestion platform, data migration to Azure with reconciliation gates, and verified PII protection — each backed by published code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Articles</p>
+      <h1>How we build, written down.</h1>
+      <p class="tool-sub">Our architecture plans, published as articles. Each one is the design behind a working module in our open GitHub library — read the thinking here, then read the code it produced.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid">
+
+        <article class="card">
+          <h3>Kafka → Bronze → Silver: one ingestion platform for every source</h3>
+          <p>Any source → Kafka → Bronze → Silver: five connectors, one envelope contract, quarantine instead of silent drops, and replay from Bronze as a first-class operation.</p>
+          <a class="evidence-link" href="/articles/kafka-bronze-silver/">Read the article →</a>
+        </article>
+        <article class="card">
+          <h3>Data migration to Azure that finishes: waves, gates, and sign-off</h3>
+          <p>Why migrations stall, and the discipline that finishes them: manifests and a state machine, three reconciliation gates, wave cutover, and a sign-off report per dataset.</p>
+          <a class="evidence-link" href="/articles/data-migration-to-azure/">Read the article →</a>
+        </article>
+        <article class="card">
+          <h3>PII protection you can verify, not just describe</h3>
+          <p>Discover, classify, protect, verify, prove: confidence-scored PII classification, an isolated token vault, and a verifier that can fail a protection run.</p>
+          <a class="evidence-link" href="/articles/pii-discovery-masking-tokenization/">Read the article →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Prefer the code first?</h2>
+      <p>Every article on this page corresponds to a public, tested module. The library is the proof; these articles are the reasoning.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
