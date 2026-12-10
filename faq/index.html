@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Logos Data Systems</title>
+  <meta name="description" content="Answers about working with Logos Data Systems: how engagements start, how we charge, what you own, how migrations are proven, and how personal data is protected.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h1>Questions, answered plainly.</h1>
+      <p class="tool-sub">The things CTOs, data leaders, and evaluators usually ask before a first engagement — including the ones about money and ownership. Anything else: ask us on the discovery call, or at hello@logosdatasystems.com.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="faq-item">
+        <h3>What does Logos Data Systems do?</h3>
+        <p>We design and build data systems in four practices: Data Engineering (pipelines and lakehouses), Business Intelligence (governed metrics and Power BI), Cloud Data Modernization (migration to Azure), and Artificial Intelligence (AI-ready data foundations, PII protection, and model monitoring). Everything is delivered as production code in your environment.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does an engagement start?</h3>
+        <p>With a discovery call — thirty minutes about where your data hurts. We follow with a short diagnostic, not a long sales cycle, and you get a written point of view on what we would do first and why, before we ask for any commitment.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you charge?</h3>
+        <p>Engagements are scoped individually, so there is no published rate card — anyone who prices a migration or a platform build without seeing your estate is guessing with your money. What you will always get first is a written point of view and a defined scope, so the price is attached to specific work, not to a slide.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do you build in our environment or yours?</h3>
+        <p>Yours. We build in your environment, alongside your team, and we document as we go — so when we leave, your team owns systems they understand, not a black box they depend on us to operate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What do we own at the end of an engagement?</h3>
+        <p>The systems, the code in your environment, and the documentation. Our methods are published openly on GitHub in any case — there is no proprietary lock-in in how we work.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is your code public?</h3>
+        <p>Because proof beats promises. Most consultancies describe their methods in a brochure; ours are a public library of 16 working, tested modules that anyone can inspect, question, and learn from. It is the fastest honest answer to the only question that matters: can these people actually build this?</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can we read your code before talking to you?</h3>
+        <p>Yes — that order is deliberate. The library is at github.com/LogosDataSystems/data-engineering-product, with the architecture plans behind our Kafka, migration, and PII platforms written up as articles on this site. Read first, then decide whether a conversation is worth your time.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which technologies do you build on?</h3>
+        <p>Azure first: ADLS Gen2 and Delta Lake for the lakehouse, Azure Databricks for processing, Kafka (Confluent or Event Hubs) for streaming, Azure Data Factory for migration and orchestration, and Power BI on governed semantic models for reporting. The published library is the evidence — every technology named here is one our public modules actually use.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you prove a migration is complete?</h3>
+        <p>With numbers, at three reconciliation gates: extraction counts and control totals against the source, staged rows against Bronze rows, and Bronze against the published Silver tables — with every expected difference itemized, not hidden. Each dataset gets a sign-off report its owner signs. No dataset is declared migrated, and no source is retired, without one.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you handle personal data (PII)?</h3>
+        <p>With a published suite, not a promise: it discovers and classifies personal data across the lakehouse with a confidence score, routes uncertain cases to a human reviewer, applies masking, tokenization, or encryption per policy, and then verifies the protection by re-scanning the output. A run that fails verification is reported as failed. Protection is built into the architecture from the first diagram, not bolted on after an audit finding.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do you sell your products as standalone software?</h3>
+        <p>No. The platforms in our library are deployed as accelerators inside engagements — configured to your estate by the people who wrote them. The code is public for inspection and learning; the product is the working system in your environment.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if you're not the right fit for our problem?</h3>
+        <p>We'll tell you that on the first call, not the fifth invoice. And if we are the right fit, the discovery call still ends with a written point of view you can hold us to.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Still deciding?</h2>
+      <p>Read the code first — then book the call. Thirty minutes, and you'll leave with a written point of view on what we'd do first and why.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
