@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Open Library | Logos Data Systems</title>
+  <meta name="description" content="All 16 Logos Data Systems production modules, published on GitHub: ingestion, migration, PII protection, model monitoring, and fraud analytics — tested, documented, and inspectable before you hire us.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/library/">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/contact/">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">The Open Library</p>
+      <h1>16 production modules. Public, tested, inspectable.</h1>
+      <p class="tool-sub">This is the code our services run on — published on GitHub so a technical evaluator never has to take our competence on faith. Every module meets the same standards: explicit arguments instead of hidden configuration, functional checks that run, no hardcoded credentials, and verification built in rather than bolted on.</p>
+      <div class="article-meta">
+        <span class="proof-chip">16 MODULES</span>
+        <span class="proof-chip">2 POWER BI SPECIFICATIONS</span>
+        <span class="proof-chip">PUBLIC REPOSITORY</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Series</p>
+      <h2>Ingestion & Migration</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <h3>JSON-to-Silver Engine</h3>
+          <p>Metadata-driven JSON ingestion into Silver Delta tables — manifest and state discipline, schema-drift policies (STRICT / RESCUE / EVOLVE), deterministic dedupe and merge.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/jsonmodule" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Kafka Ingestion Platform</h3>
+          <p>Five source types — files, APIs, SFTP, Kafka, database CDC — streamed through Kafka into Bronze and Silver, with dead-letter quarantine and full lineage.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/kafkamodule" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Data Migration Platform</h3>
+          <p>Manifest-driven migration from on-premises to Azure: full, incremental, and CDC patterns, three reconciliation gates, and a sign-off report per dataset.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataMigration" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Series</p>
+      <h2>Security</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <h3>PII Discovery, Masking & Tokenization Suite</h3>
+          <p>Finds and classifies personal data with confidence scores, protects it per versioned policy (mask, tokenize, encrypt, hash), and verifies every run by re-scanning the output.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataEngineer/piimodule" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container">
+      <p class="eyebrow">Series</p>
+      <h2>Model Monitoring</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <h3>Population Stability Index (PSI)</h3>
+          <p>Tracks score and population drift over time so a shifting book is visible before performance moves.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>ROC AUC Monitoring</h3>
+          <p>Tracks model discrimination over time, so decay in ranking power is caught as it happens.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Distribution Charts</h3>
+          <p>Score and feature distribution comparisons across periods — the visual evidence behind drift calls.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Score Stability (CSI)</h3>
+          <p>Characteristic stability analysis at segment level, complementing headline PSI.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Calibration Monitoring</h3>
+          <p>Predicted versus observed outcomes with red/amber/green bands — whether the scores still mean what they claim.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Data Quality Monitoring</h3>
+          <p>The input side of model risk: completeness, validity, and freshness checks on the data models consume.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Segment Monitoring</h3>
+          <p>Performance by segment, with thin segments honestly marked not-judged instead of judged on noise.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Monitoring Report</h3>
+          <p>The consolidated model-risk report that rolls the suite into one sign-off document, with a Power BI dashboard specification.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Model_Monitoring" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Series</p>
+      <h2>Fraud & Analytics</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <h3>Rule-Set Development</h3>
+          <p>Greedy rule mining under capture and false-positive budgets — the engine behind the live Rule Set Builder tool on this site.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/blob/main/Data%26Analytics/rule_set_development.py" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Account-Opening Rule Set</h3>
+          <p>Fraud rule sets for account opening: train/out-of-time segmentation, tiered DENY and REVIEW actions under a hard false-positive budget, benchmarked against a gradient-boosted model.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Data%26Analytics/Fraud" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Rule-Set Enhancement</h3>
+          <p>Diagnoses a live rule set and gates REMOVE, RETUNE, RETIER, and ADD changes on out-of-time evidence — with a rollback appendix.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Data%26Analytics/Fraud" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Fraud Trend Monitoring</h3>
+          <p>Weekday-adjusted control charts and trend tests on fraud rates, plus PII-reuse analysis — with a Power BI dashboard specification.</p>
+          <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/Data%26Analytics/Fraud" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LONG-FORM PROOF ================= -->
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Why we publish</p>
+      <h2>Very few firms will show you their work before the contract.</h2>
+      <p class="svc-p">We can't imagine asking for your trust any other way. The reasoning behind the three flagship platforms is written up as articles — the Kafka ingestion architecture, the migration discipline of waves and reconciliation gates, and the PII suite's verify-before-you-believe design.</p>
+      <p>
+        <a class="evidence-link" href="/articles/">Read the architecture articles →</a><br>
+        <a class="evidence-link" href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">Browse the full repository on GitHub →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Convinced by the code?</h2>
+      <p>That's the intended order: read first, then talk. A discovery call is thirty minutes, and you'll leave with a written point of view on what we'd do first and why.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/library/">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
