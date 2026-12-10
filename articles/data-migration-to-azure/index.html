@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Migration to Azure: Waves & Gates | Logos Data Systems</title>
+  <meta name="description" content="The Logos migration architecture: any source system to Azure Blob staging, Bronze, and Silver on Delta Lake — manifest-driven, reconciled at three gates, cut over in waves with a sign-off report per dataset.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same as homepage) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Logos<span class="logo-accent">Data</span>Systems</a>
+      <nav class="main-nav">
+        <a href="/services/">Services</a>
+        <a href="/products/">Products</a>
+        <a href="/#library">Library</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/tools/rule-set-builder/">Tools</a>
+      </nav>
+      <a class="button button-primary header-cta" href="/#contact">Book a discovery call</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="tool-hero">
+    <div class="container">
+      <p class="eyebrow">Article — Architecture</p>
+      <h1>Data migration to Azure that finishes: waves, gates, and sign-off</h1>
+      <p class="tool-sub">A single repeatable platform that moves data from any on-premises, cloud, or SaaS source into the Silver layer of an Azure lakehouse — safely, verifiably, and in waves, so every migrated dataset is reconciled against its source and signed off.</p>
+      <div class="article-meta">
+        <span class="proof-chip">FROM THE PUBLISHED ARCHITECTURE PLAN</span>
+        <span class="proof-chip">CODE: DATA MIGRATION PLATFORM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Three stages, each with a job</h2>
+      <p class="svc-p">Extraction lands files exactly as extracted in Azure Blob staging, each batch carrying a manifest: source, dataset, extract window, row count, and SHA-256 per file. A promotion job parses verified batches into Bronze Delta tables — the permanent raw record of the migration. Bronze→Silver processing then cleans, types, and conforms the data for use. Staging, Bronze, and Silver are different jobs; merging them is how failed or partial transfers become undetectable.</p>
+      <p class="svc-p">Every batch moves through a state machine — EXTRACTED → LANDED → VERIFIED → PROMOTED — so a batch can be retried from any state without re-extracting, and no batch is ever promoted twice.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>One pattern per dataset, chosen at assessment</h2>
+      <p class="svc-p">Full loads for small or reference data. Incremental watermark loads for medium tables with a trustworthy update column — the watermark advances only after the batch is verified in Bronze. Log-based CDC for large, high-change transactional tables where deletes must propagate and cutover downtime must be minutes. Forcing one pattern on every dataset is how migrations end up needing an outage window that never comes.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Three reconciliation gates</h2>
+      <p class="svc-p">Gate 0 compares source counts and control totals against the manifest. Gate 1 proves manifest rows equal Bronze rows landed plus quarantined. Gate 2 proves Bronze equals Silver published plus quarantined plus legitimately superseded — expected differences itemized, not hidden. Control totals matter because row counts alone cannot catch value-level corruption: a truncated decimal keeps the count.</p>
+      <p class="svc-p">The gates roll up into a sign-off report per dataset. No dataset is declared migrated — and no source is decommissioned — without a passing one.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Waves, parallel run, and a rollback that is a routing decision</h2>
+      <p class="svc-p">Migration runs in waves grouped by business domain and dependency, after a pilot wave proves the machinery end-to-end — including a rehearsal cutover and a rehearsal rollback. Business-critical datasets run in parallel with their sources, with daily automated reconciliation, before consumers switch.</p>
+      <p class="svc-p">Until a source is decommissioned, rollback means switching consumers back — the migration never modifies the source, so rollback is a routing decision, not a restore. After sign-off, Bronze and staging remain as the recovery record.</p>
+    </div>
+  </section>
+
+  <section class="section section-panel">
+    <div class="container narrow">
+      <h2>Strict first, then evolve</h2>
+      <p class="svc-p">The first publish of each dataset runs under a STRICT schema policy: the target schema was agreed at assessment, and silent drift during a migration is how migrations go wrong. After cutover, datasets relax to EVOLVE for steady-state operation — the same pipelines then become the standing ingestion path.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Read the code</h2>
+      <p class="svc-p">This architecture is implemented as a public module in our open library — the same code we deploy in client engagements.</p>
+      <p><a class="button button-primary" href="https://github.com/LogosDataSystems/data-engineering-product/tree/main/DataMigration" target="_blank" rel="noopener">Data Migration Platform on GitHub</a></p>
+      <p><a class="evidence-link" href="/articles/">← All articles</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="section final-cta">
+    <div class="container narrow">
+      <h2>Have this problem in your estate?</h2>
+      <p>Tell us where your data hurts. We'll tell you — in writing — what we'd do about it.</p>
+      <p>
+        <a class="button button-primary" href="mailto:hello@logosdatasystems.com?subject=Discovery%20call%20request%20—%20Logos%20Data%20Systems">Book a discovery call</a>
+      </p>
+      <p class="final-cta-note">
+        Prefer email? <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same as homepage) ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Logos Data Systems — Data Engineering · Business Intelligence · Cloud Data Modernization · AI</p>
+      <p>
+        <a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/#library">Library</a> · <a href="/articles/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/tools/rule-set-builder/">Tools</a> ·
+        <a href="mailto:hello@logosdatasystems.com">hello@logosdatasystems.com</a> ·
+        <a href="https://github.com/LogosDataSystems/data-engineering-product" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-small">© 2026 Logos Data Systems (formerly SyntrixData)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
